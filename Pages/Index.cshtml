@@ -25,6 +25,8 @@
                         <input type="file" class="custom-file-input" asp-for="Upload">
                         <label class="custom-file-label">Choose image</label>
                     </div>
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <span asp-validation-for="Upload" class="text-danger"></span>
                     <button type="submit" class="btn btn-secondary">Upload</button>
                 </form>
             </div>
@@ -32,7 +34,7 @@
         <h1 class="display-1">
             Images
         </h1>
-        @if (Model.ImageList.Count > 0)
+        @if (Model.ImageList != null && Model.ImageList.Count > 0) 
         {
             <div class="card-columns">
                 @foreach (string imageUrl in Model.ImageList)

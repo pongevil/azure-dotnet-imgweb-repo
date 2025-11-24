@@ -40,16 +40,39 @@ namespace Web.Pages
 
         public async Task<IActionResult> OnPostAsync()
         {
+            const long MaxFileSize = 10 * 1024 * 1024; // 10 MB
+
             if (Upload != null && Upload.Length > 0)
             {
+                if (Upload.Length > MaxFileSize)
+                {
+                    ModelState.AddModelError("Upload", "File size must be less than 10 MB.");
+                    // populate ImageList so the page can render existing images
+                    await OnGetAsync();
+                    return Page();
+                }
+
                 var imagesUrl = _options.ApiUrl;
 
-                using (var image = new StreamContent(Upload.OpenReadStream()))
+                using (var multipart = new MultipartFormDataContent())
+                using (var fileContent = new StreamContent(Upload.OpenReadStream()))
                 {
-                    image.Headers.ContentType = new MediaTypeHeaderValue(Upload.ContentType);
-                    var response = await _httpClient.PostAsync(imagesUrl, image);
+                    fileContent.Headers.ContentType = new MediaTypeHeaderValue(Upload.ContentType);
+                    // "file" is the form field name; Upload.FileName is the original file name
+                    multipart.Add(fileContent, "file", Upload.FileName);
+
+                    var response = await _httpClient.PostAsync(imagesUrl, multipart);
+                    // optionally handle response here
+                    if(!response.IsSuccessStatusCode)
+                    {
+                        // Handle error response as needed     
+                        ModelState.AddModelError(string.Empty, "File upload failed.");
+                        await OnGetAsync();
+                        return Page();
+                    }
                 }
             }
+
             return RedirectToPage("/Index");
         }
     }

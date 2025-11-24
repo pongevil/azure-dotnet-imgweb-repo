@@ -5,4 +5,8 @@
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
   </ItemGroup>
+  <!-- Exclude test project files from this web project to avoid accidental compilation -->
+  <ItemGroup>
+    <Compile Remove="CalculatorTests\**\*.cs" />
+  </ItemGroup>
 </Project>
