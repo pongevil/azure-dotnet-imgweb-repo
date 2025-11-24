@@ -1,0 +1,72 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+*.nupkg
+.packages/
+.nuget/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Publish output
+publish/
+*.Publish.xml
+
+# IIS Express
+/.vs/**/applicationhost.config
+
+# User-specific files
+*.dbmdl
+*.bak
+*.backup
+*.log
+*.cache
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+
+# Dotnet user secrets
+secrets.json
+
+# macOS
+.DS_Store
+
+# JetBrains Rider
+.idea/
+
+# Local env files
+.env
+
+# Generated files
+*.g.cs
+*.g.i.cs
+
+# Package folders
+node_modules/
+
+# Docker files
+docker-compose.override.yml
+
+# Rider caches
+.idea/
+
+# Ignore generated build outputs in nested folders
+**/bin/
+**/obj/
